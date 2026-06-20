@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foodie - Login & Sign Up</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+    }
+
+    .navbar {
+      background: white;
+      padding: 18px 60px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #ff6b00;
+    }
+
+    .logo i {
+      margin-right: 8px;
+    }
+
+    .nav-links a {
+      margin-left: 25px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: #ff6b00;
+    }
+
+    .main-box {
+      min-height: 85vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+    }
+
+    .container {
+      width: 900px;
+      background: white;
+      display: flex;
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+
+    .left-box {
+      width: 45%;
+      background: linear-gradient(135deg, #ff6b00, #ff9f1c);
+      color: white;
+      padding: 50px 35px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .left-box i {
+      font-size: 70px;
+      margin-bottom: 20px;
+    }
+
+    .left-box h1 {
+      font-size: 35px;
+      margin-bottom: 15px;
+    }
+
+    .left-box p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .right-box {
+      width: 55%;
+      padding: 45px;
+    }
+
+    .tab-buttons {
+      display: flex;
+      margin-bottom: 30px;
+      border-bottom: 2px solid #eee;
+    }
+
+    .tab-buttons button {
+      width: 50%;
+      padding: 12px;
+      border: none;
+      background: none;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #777;
+    }
+
+    .tab-buttons button.active {
+      color: #ff6b00;
+      border-bottom: 3px solid #ff6b00;
+    }
+
+    .form-box {
+      display: none;
+    }
+
+    .form-box.active {
+      display: block;
+    }
+
+    .form-box h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .input-box {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .input-box i {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      color: #ff6b00;
+    }
+
+    .input-box input,
+    .input-box select {
+      width: 100%;
+      padding: 13px 15px 13px 42px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      outline: none;
+      font-size: 15px;
+    }
+
+    .input-box input:focus,
+    .input-box select:focus {
+      border-color: #ff6b00;
+    }
+
+    .forgot {
+      text-align: right;
+      margin-bottom: 15px;
+    }
+
+    .forgot a {
+      color: #ff6b00;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: #ff6b00;
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #e85f00;
+    }
+
+    .bottom-text {
+      text-align: center;
+      margin-top: 18px;
+      color: #555;
+    }
+
+    .bottom-text span {
+      color: #ff6b00;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    @media(max-width: 768px) {
+      .navbar {
+        padding: 15px 25px;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .container {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .left-box,
+      .right-box {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">
+      <i class="fas fa-utensils"></i> Foodie
+    </div>
+
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="recipes.html">Recipes</a>
+      <a href="shopping.html">Shopping</a>
+      <a href="login.html">Login</a>
+    </div>
+  </nav>
+
+  <!-- Login Signup Section -->
+  <section class="main-box">
+    <div class="container">
+
+      <div class="left-box">
+        <i class="fas fa-bowl-food"></i>
+        <h1>Welcome to Foodie</h1>
+        <p>
+          Login or create your account to order food, manage your cart,
+          and track your orders easily.
+        </p>
+      </div>
+
+      <div class="right-box">
+
+        <div class="tab-buttons">
+          <button id="loginBtn" class="active" onclick="showLogin()">Login</button>
+          <button id="signupBtn" onclick="showSignup()">Sign Up</button>
+        </div>
+
+        <!-- Login Form -->
+        <form class="form-box active" id="loginForm">
+          <h2>Login Account</h2>
+
+          <div class="input-box">
+            <i class="fas fa-envelope"></i>
+            <input type="email" placeholder="Enter Email" required>
+          </div>
+
+          <div class="input-box">
+            <i class="fas fa-lock"></i>
+            <input type="password" placeholder="Enter Password" required>
+          </div>
+
+          <div class="forgot">
+            <a href="#">Forgot Password?</a>
+          </div>
+
+          <button type="submit" class="btn">Login</button>
+
+          <p class="bottom-text">
+            Don't have an account?
+            <span onclick="showSignup()">Sign Up</span>
+          </p>
+        </form>
+
+        <!-- Signup Form -->
+        <form class="form-box" id="signupForm">
+          <h2>Create Account</h2>
+
+          <div class="input-box">
+            <i class="fas fa-user"></i>
+            <input type="text" placeholder="Full Name" required>
+          </div>
+
+          <div class="input-box">
+            <i class="fas fa-envelope"></i>
+            <input type="email" placeholder="Enter Email" required>
+          </div>
+
+          <div class="input-box">
+            <i class="fas fa-phone"></i>
+            <input type="tel" placeholder="Phone Number" required>
+          </div>
+
+          <div class="input-box">
+            <i class="fas fa-users"></i>
+            <select required>
+              <option value="">Select Account Type</option>
+              <option value="customer">Customer</option>
+              <option value="restaurant">Restaurant</option>
+            </select>
+          </div>
+
+          <div class="input-box">
+            <i class="fas fa-lock"></i>
+            <input type="password" placeholder="Create Password" required>
+          </div>
+
+          <div class="input-box">
+            <i class="fas fa-lock"></i>
+            <input type="password" placeholder="Confirm Password" required>
+          </div>
+
+          <button type="submit" class="btn">Sign Up</button>
+
+          <p class="bottom-text">
+            Already have an account?
+            <span onclick="showLogin()">Login</span>
+          </p>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const loginForm = document.getElementById("loginForm");
+    const signupForm = document.getElementById("signupForm");
+    const loginBtn = document.getElementById("loginBtn");
+    const signupBtn = document.getElementById("signupBtn");
+
+    function showLogin() {
+      loginForm.classList.add("active");
+      signupForm.classList.remove("active");
+
+      loginBtn.classList.add("active");
+      signupBtn.classList.remove("active");
+    }
+
+    function showSignup() {
+      signupForm.classList.add("active");
+      loginForm.classList.remove("active");
+
+      signupBtn.classList.add("active");
+      loginBtn.classList.remove("active");
+    }
+  </script>
+
+</body>
+</html>
